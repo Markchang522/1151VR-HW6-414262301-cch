@@ -6,10 +6,13 @@ public class ItemGenerator : MonoBehaviour
 {
     public GameObject applePrefab;
     public GameObject bombPrefab;
-    float span = 1.0f;
-    float delta = 0;
-    int ratio = 2;
-    float speed = -0.03f;
+
+    [Header("難度參數（可由 GameDirector 呼叫 SetParameter 覆寫）")]
+    public float span = 0.55f;
+    public int ratio = 4;        // 1~10 之間 <= ratio 為炸彈（4 代表 40%）
+    public float speed = -0.055f; // 負值代表往下掉，絕對值越大掉越快
+
+    private float delta = 0f;
 
     public void SetParameter(float span, float speed, int ratio)
     {
@@ -23,21 +26,27 @@ public class ItemGenerator : MonoBehaviour
         this.delta += Time.deltaTime;
         if (this.delta > this.span)
         {
-            this.delta = 0;
-            GameObject item;
+            this.delta = 0f;
+
+            if (applePrefab == null || bombPrefab == null)
+            {
+                Debug.LogWarning("請先在 Inspector 指派 applePrefab 與 bombPrefab！");
+                return;
+            }
+
             int dice = Random.Range(1, 11);
-            if (dice <= this.ratio)
-            {
-                item = Instantiate(bombPrefab);
-            }
-            else
-            {
-                item = Instantiate(applePrefab);
-            }
+            GameObject prefabToSpawn = (dice <= this.ratio) ? bombPrefab : applePrefab;
+            GameObject item = Instantiate(prefabToSpawn);
+
             float x = Random.Range(-1, 2);
             float z = Random.Range(-1, 2);
-            item.transform.position = new Vector3(x, 4, z);
-            item.GetComponent<ItemController>().dropSpeed = this.speed;
+            item.transform.position = new Vector3(x, 4f, z);
+
+            ItemController controller = item.GetComponent<ItemController>();
+            if (controller != null)
+            {
+                controller.dropSpeed = this.speed;
+            }
         }
     }
 }

@@ -885,6 +885,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemGenerator
   applePrefab: {fileID: 3213212816511627402, guid: 8a4467fbfa0a98441acb6c94a4982a28, type: 3}
   bombPrefab: {fileID: 3877898910772932264, guid: 9c8953d563d35c44e9cb23683e4303d1, type: 3}
+  span: 1
+  ratio: 2
+  speed: -0.2
 --- !u!1001 &1564573412
 PrefabInstance:
   m_ObjectHideFlags: 0
